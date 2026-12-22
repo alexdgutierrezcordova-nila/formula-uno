@@ -1,0 +1,4 @@
+/backend/target
+.env
+# Respaldos automáticos de Blender
+*.blend[0-9]*
