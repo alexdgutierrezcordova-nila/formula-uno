@@ -45,6 +45,7 @@ Fuente principal: `pront.md` (mensaje con el enunciado, 3:39 p. m.). Creado el 2
 | 2026-12-21 | El backend se compila y prueba en Docker; Smart App Control de Windows sigue activo | Usuario | Escrito (chat) | Seguro |
 | 2026-12-21 | Auto 3D de diseño propio (violeta, amarillo, número 12), sin marcas ni colores de equipos reales. Fuente `arte/auto.blend`; la app usa `mobile/assets/models/auto.glb` con la animación `Rodar` | Claude (propuesta) | — | No estoy seguro (falta visto bueno) |
 | 2026-12-21 | La app muestra la clasificación oficial guardada y, aparte, las vueltas sin sincronizar; no recalcula puntos (esa regla vive solo en `business/`) | Claude (diseño) | — | No estoy seguro |
+| 2026-12-21 | Tres circuitos 3D propios (Costa, Sierra, Selva), escena `F1_Circuitos`. La animación `Vuelta` dura 6 s, igual que la simulación de la app: si cambia una, cambia la otra | Claude (propuesta) | — | No estoy seguro (falta visto bueno) |
 
 **Contradicción a confirmar:** `pront.md` dice "motor 3D Blender", pero Blender es una herramienta de modelado, no un motor que se ejecute en Flutter. La lectura de arriba es nuestra hipótesis.
 

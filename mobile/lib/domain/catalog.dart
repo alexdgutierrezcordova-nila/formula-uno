@@ -18,9 +18,9 @@ const pilots = [
 ];
 
 const tracks = [
-  Track('circuito-costa', 'Costa', 78000),
-  Track('circuito-sierra', 'Sierra', 92000),
-  Track('circuito-selva', 'Selva', 85000),
+  Track('circuito-costa', 'Costa', 78000, 'costa'),
+  Track('circuito-sierra', 'Sierra', 92000, 'sierra'),
+  Track('circuito-selva', 'Selva', 85000, 'selva'),
 ];
 
 String pilotName(String id) {

@@ -5,12 +5,15 @@ class Pilot {
 }
 
 class Track {
-  const Track(this.id, this.name, this.baseLapMs);
+  const Track(this.id, this.name, this.baseLapMs, this.modelName);
   final String id;
   final String name;
 
   /// Tiempo típico de una vuelta. Solo lo usa la simulación.
   final int baseLapMs;
+
+  /// Archivo del circuito 3D en `assets/models/`.
+  final String modelName;
 }
 
 /// `pending`: falta enviarla. `synced`: el servidor la tiene.

@@ -4,38 +4,27 @@ import '../data/api_client.dart';
 import '../data/race_repository.dart';
 import '../domain/catalog.dart';
 import '../domain/models.dart';
-import 'car_viewer.dart';
 import 'leaderboard_page.dart';
 import 'race_page.dart';
+import 'race_scene.dart';
 import 'theme.dart';
 
 class F1App extends StatelessWidget {
-  const F1App({super.key, required this.repository, this.carBuilder});
+  const F1App({super.key, required this.repository});
   final RaceRepository repository;
-
-  /// Las pruebas lo reemplazan: el visor 3D necesita un dispositivo real.
-  final Widget Function(bool running)? carBuilder;
 
   @override
   Widget build(BuildContext context) => MaterialApp(
     title: 'Fórmula Uno',
     debugShowCheckedModeBanner: false,
     theme: appTheme,
-    home: HomePage(
-      repository: repository,
-      carBuilder: carBuilder ?? (running) => CarViewer(running: running),
-    ),
+    home: HomePage(repository: repository),
   );
 }
 
 class HomePage extends StatefulWidget {
-  const HomePage({
-    super.key,
-    required this.repository,
-    required this.carBuilder,
-  });
+  const HomePage({super.key, required this.repository});
   final RaceRepository repository;
-  final Widget Function(bool running) carBuilder;
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -143,7 +132,7 @@ class _HomePageState extends State<HomePage> {
               track: _track,
               onTrackChanged: _selectTrack,
               onLapFinished: _saveLap,
-              carBuilder: widget.carBuilder,
+              sceneBuilder: RaceScene.new,
             ),
             LeaderboardPage(
               track: _track,
