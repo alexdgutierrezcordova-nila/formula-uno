@@ -39,7 +39,7 @@ class RaceScene extends StatelessWidget {
         key: ValueKey(track.id),
         src: 'assets/models/${track.modelName}.glb',
         animation: 'Vuelta',
-        orbit: (24, 42, 94),
+        orbit: (24, 42, 104),
         running: running,
         onReady: onCircuitReady,
       ),

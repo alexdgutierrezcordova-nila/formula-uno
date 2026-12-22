@@ -6,7 +6,7 @@ Fuente principal: `pront.md` (mensaje con el enunciado, 3:39 p. m.). Creado el 2
 | Exigencia | Estado |
 |---|---|
 | Backend Rust en 3 capas dentro de `backend/`: axum, serde, sqlx + PostgreSQL, uuid, chrono, en Docker Compose | Hecho (fase 4) |
-| App móvil solo frontend en `mobile/`: Flutter + sqflite, offline-first | Hecho; falta probar en el celular |
+| App móvil solo frontend en `mobile/`: Flutter + sqflite, offline-first | Hecho y probado en el celular (2026-12-22) |
 | `presentation/`: `POST /laps` (idempotente por id UUID) | Hecho (fase 4) |
 | `presentation/`: `POST /sync/batch` (lote de vueltas pendientes del móvil) | Hecho (fase 4) |
 | `presentation/`: `GET /leaderboard?track_id=...&updated_after=...` ordenado por mejor tiempo y puntos estilo F1 | Hecho (fase 4) |
@@ -16,10 +16,10 @@ Fuente principal: `pront.md` (mensaje con el enunciado, 3:39 p. m.). Creado el 2
 | "Prohibido importar axum o sqlx" en `business/` | Hecho (fase 2) |
 | `persistence/`: `PgRaceRepository` implementa `RaceRepository` | Hecho (fase 3) |
 | Pruebas unitarias en `business/` con repositorio en memoria (`cargo test` sin PostgreSQL) | Hecho (fase 2) |
-| Móvil: "Interfaz simple de simulación (Con motor 3D Blender)": selector de piloto y circuito + botón "Iniciar / Registrar vuelta" que guarda ms | Hecho; falta probar en el celular |
-| Móvil: en modo avión, cada vuelta se guarda al instante en SQLite con UUID y `sync_status = 'pending'` | Hecho; falta probar en el celular |
-| Móvil: Leaderboard lee siempre primero de SQLite local | Hecho; falta probar en el celular |
-| Móvil: botón "Sincronizar" → `POST /sync/batch`, marca `synced`, descarga con `GET /leaderboard?updated_after=...` | Hecho; falta probar en el celular |
+| Móvil: "Interfaz simple de simulación (Con motor 3D Blender)": selector de piloto y circuito + botón "Iniciar / Registrar vuelta" que guarda ms | Hecho y probado en el celular (2026-12-22) |
+| Móvil: en modo avión, cada vuelta se guarda al instante en SQLite con UUID y `sync_status = 'pending'` | Hecho y probado en el celular (2026-12-22) |
+| Móvil: Leaderboard lee siempre primero de SQLite local | Hecho y probado en el celular (2026-12-22) |
+| Móvil: botón "Sincronizar" → `POST /sync/batch`, marca `synced`, descarga con `GET /leaderboard?updated_after=...` | Hecho y probado en el celular (2026-12-22) |
 | Entregable: árbol de carpetas (`backend/`, `mobile/`) y `docker-compose.yml` | Hecho |
 | Entregable: código completo y comentado explicando por qué cada regla vive en su capa | Pendiente |
 

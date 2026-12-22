@@ -5,7 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Contexto
 - Lee `CONTEXTO.md` al abrir: requisitos textuales de `pront.md`, decisiones (Seguro / No estoy seguro) y preguntas abiertas.
 - Proyecto "Fórmula Uno" (Semana #12): backend Rust en 3 capas + app móvil Flutter offline-first (telemetría y tiempos de vuelta estilo F1).
-- Estado: backend, app Flutter, auto y 3 circuitos 3D hechos (`arte/auto.blend` → `mobile/assets/models/*.glb`). Falta: probar en el celular y revisión de entrega. Plan aprobado.
+- Estado: backend, app, auto y 3 circuitos 3D hechos y probados en el celular (Infinix X6837, Android 13). Falta: revisión final de entrega. Enlace USB: `conectar-celular.cmd`. Plan aprobado.
 
 ## Estructura
 - `backend/` (Rust: axum, serde, sqlx+PostgreSQL, uuid, chrono) · `mobile/` (Flutter + sqflite) · `docker-compose.yml` en la raíz.
