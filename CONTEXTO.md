@@ -21,7 +21,7 @@ Fuente principal: `pront.md` (mensaje con el enunciado, 3:39 p. m.). Creado el 2
 | Móvil: Leaderboard lee siempre primero de SQLite local | Hecho y probado en el celular (2026-12-22) |
 | Móvil: botón "Sincronizar" → `POST /sync/batch`, marca `synced`, descarga con `GET /leaderboard?updated_after=...` | Hecho y probado en el celular (2026-12-22) |
 | Entregable: árbol de carpetas (`backend/`, `mobile/`) y `docker-compose.yml` | Hecho |
-| Entregable: código completo y comentado explicando por qué cada regla vive en su capa | Hecho y revisado (2026-12-22); resumen en `README.md` |
+| Entregable: código completo y comentado explicando por qué cada regla vive en su capa | Hecho y revisado (2026-12-22); exposición en `README.md`, detalle en `GUIA_TECNICA.md` |
 
 ## 2. Decisiones
 | Fecha | Decisión | Quién | Canal | Grado |

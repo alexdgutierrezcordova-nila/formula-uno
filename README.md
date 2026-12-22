@@ -1,126 +1,85 @@
-# Fórmula Uno: 3 capas + app móvil offline-first
+# 🏎️ Fórmula Uno
 
-Juego de telemetría y tiempos de vuelta estilo Fórmula 1. La app móvil simula vueltas en 3D y las guarda en el celular aunque no haya conexión. Al sincronizar, el backend las valida, calcula los puntos y devuelve la clasificación.
+**Un juego de carreras para celular que funciona incluso sin internet.**
+
+Eliges un piloto y un circuito, corres una vuelta en 3D y compites por el mejor tiempo.
+
+| Elige tu piloto | Corre la vuelta | Mira tu posición |
+|:---:|:---:|:---:|
+| <img src="arte/app_auto.png" alt="Pantalla con el auto" width="220"> | <img src="arte/app_circuito.png" alt="Pantalla con el circuito" width="220"> | <img src="arte/app_clasificacion.png" alt="Pantalla de clasificación" width="220"> |
+
+## 1. Cómo funciona el juego
+
+1. **Eliges** uno de los 12 pilotos y uno de los 3 circuitos.
+2. **Pulsas "Iniciar vuelta"** y el auto recorre la pista mientras ves el tiempo, la velocidad y la marcha.
+3. **La vuelta se guarda en el celular** al instante, con o sin internet.
+4. **Pulsas "Sincronizar"** cuando hay conexión, y tus vueltas se envían al servidor.
+5. **Ves la clasificación** con tu posición y tus puntos.
+
+El juego genera el tiempo de cada vuelta: un minuto y medio de carrera se ve en 6 segundos.
+
+### Los circuitos
 
 | Costa | Sierra | Selva |
+|:---:|:---:|:---:|
+| <img src="arte/circuito_costa.png" alt="Circuito Costa" width="230"> | <img src="arte/circuito_sierra.png" alt="Circuito Sierra" width="230"> | <img src="arte/circuito_selva.png" alt="Circuito Selva" width="230"> |
+| Playa, mar y faro | Montañas nevadas | Laguna y pirámide |
+
+El auto y los circuitos son diseños propios hechos en Blender.
+
+## 2. Cómo se clasifica
+
+Cada circuito tiene su propia clasificación:
+
+- Cuenta solo **la mejor vuelta** de cada piloto.
+- Gana **el menor tiempo**. Si hay empate, va primero quien lo logró antes.
+- Una vuelta de **40 segundos o menos se rechaza**, porque sería trampa o un error.
+
+Los puntos son los de la Fórmula 1:
+
+| Puesto | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| **Puntos** | 25 | 18 | 15 | 12 | 10 | 8 | 6 | 4 | 2 | 1 |
+
+## 3. Qué pasa si no hay internet
+
+<p align="center"><img src="arte/flujo_sin_internet.svg" alt="Recorrido de una vuelta sin internet" width="760"></p>
+
+Ninguna vuelta se pierde por falta de conexión. Tampoco se repite: cada una lleva un código único, y si llega dos veces el servidor la guarda una sola vez.
+
+## 4. La arquitectura
+
+El servidor está dividido en **3 capas**, y cada una tiene un solo trabajo:
+
+<p align="center"><img src="arte/capas.svg" alt="Las 3 capas del servidor" width="760"></p>
+
+| Capa | Qué hace | Ejemplo en el juego |
 |---|---|---|
-| ![Circuito Costa](arte/circuito_costa.png) | ![Circuito Sierra](arte/circuito_sierra.png) | ![Circuito Selva](arte/circuito_selva.png) |
+| **Presentación** | Recibe los pedidos de la app y responde | "Llegó una vuelta nueva" |
+| **Negocio** | Decide según las reglas | "Es válida y vale 25 puntos" |
+| **Persistencia** | Guarda y busca los datos | "Vuelta guardada" |
 
-**Backend:** Rust, axum, sqlx y PostgreSQL en Docker Compose. **App:** Flutter y sqflite. **3D:** modelos hechos en Blender y exportados a GLB.
+**¿Por qué separarlo así?** Las reglas del juego están en un solo lugar. Podemos cambiar la app o la base de datos sin tocar las reglas, y probarlas sin encender nada más.
 
-## Arquitectura
+El diagrama muestra el recorrido de una vuelta. En el código, la capa de negocio no depende de las otras dos: define lo que necesita y la persistencia lo cumple.
 
-```mermaid
-flowchart LR
-  subgraph Celular
-    UI[Pantallas Flutter] --> Repo[RaceRepository]
-    Repo --> SQLite[(SQLite)]
-  end
-  subgraph Backend
-    P[presentation] --> B[business]
-    D[persistence] -->|implementa el trait| B
-    D --> PG[(PostgreSQL)]
-  end
-  Repo -->|solo al sincronizar| P
-```
+## 5. Con qué está hecho
 
-`business` no depende de ninguna otra capa ni importa `axum` o `sqlx`. Una prueba automática lo vigila (`backend/tests/architecture.rs`).
+| Parte | Herramienta |
+|---|---|
+| App móvil | Flutter |
+| Datos en el celular | SQLite |
+| Servidor | Rust |
+| Base de datos | PostgreSQL |
+| Modelos 3D | Blender |
+| Para encender el servidor | Docker |
 
-### Dónde vive cada regla
+## 6. En resumen
 
-| Regla | Lugar | Por qué ahí |
-|---|---|---|
-| Rutas, JSON y códigos HTTP | `presentation/` | Son detalles del protocolo; el negocio no sabe qué es un 422 |
-| La vuelta debe superar 40 000 ms | `business/` | Se cumple igual por `/laps`, por `/sync/batch` o por otra entrada |
-| Puntos F1 y desempates | `business/` | Son reglas del deporte, no de una consulta SQL ni de una pantalla |
-| Trait `RaceRepository` | `business/` | El negocio dice qué necesita y PostgreSQL se adapta |
-| Guardar cada UUID una sola vez | `business/` lo exige, `persistence/` lo garantiza | Solo la base de datos evita duplicados si llegan dos envíos a la vez |
-| Guardar primero y enviar después | `mobile/lib/data/` | La vuelta no puede depender de la red |
+- **Funciona sin internet** y se pone al día después.
+- **Cada capa tiene un trabajo**, y las reglas viven en un solo lugar.
+- **Está probado** con 27 pruebas automáticas y en un celular Android real.
 
-### Estructura
+---
 
-```text
-├── backend/
-│   ├── migrations/        tablas y catálogo de pilotos y circuitos
-│   ├── src/
-│   │   ├── presentation/  rutas HTTP y JSON
-│   │   ├── business/      reglas, RaceService y trait RaceRepository
-│   │   └── persistence/   PgRaceRepository (PostgreSQL)
-│   └── tests/             arquitectura e integración con PostgreSQL
-├── mobile/
-│   ├── lib/domain/        modelos, catálogo y simulación
-│   ├── lib/data/          SQLite, API y sincronización
-│   ├── lib/ui/            pantallas y visor 3D
-│   └── assets/models/     auto y circuitos (.glb)
-├── arte/                  archivo fuente de Blender e imágenes
-├── conectar-celular.cmd   enciende el backend y enlaza el celular
-└── docker-compose.yml
-```
-
-## Cómo ejecutarlo
-
-### 1. Backend
-Requiere Docker.
-
-```bash
-docker compose up -d --build
-```
-
-La API queda en `http://localhost:8090`. No tiene página de inicio; para probarla abre `http://localhost:8090/leaderboard?track_id=circuito-costa`.
-
-### 2. App en un celular Android
-Requiere Flutter 3.50, el SDK de Android y un celular de 64 bits con la depuración USB activada.
-
-```bash
-cd mobile
-flutter build apk --release --target-platform android-arm64
-adb install -r build/app/outputs/flutter-apk/app-release.apk
-adb reverse tcp:8090 tcp:8090
-```
-
-`adb reverse` lleva la conexión del celular al PC por el cable y se pierde al desconectarlo. En Windows, `conectar-celular.cmd` lo restablece; espera el SDK en `C:\Android\Sdk`.
-
-### 3. Probar el modo sin conexión
-1. Activa el modo avión y **desconecta el cable USB**: con el cable puesto, la app sigue llegando al backend.
-2. Registra una vuelta. Queda pendiente y se guarda en SQLite.
-3. Pulsa **Sincronizar**: la app avisa que no hay conexión y conserva la vuelta.
-4. Reconecta el cable, repite `adb reverse` y sincroniza. La vuelta pasa a la clasificación.
-
-## API
-
-| Ruta | Qué hace | Respuestas |
-|---|---|---|
-| `POST /laps` | Registra una vuelta | `201` nueva, `200` ya existía, `422` inválida |
-| `POST /sync/batch` | Recibe `{"laps": [...]}` | `200` con `created`, `already_exists` o `rejected` por vuelta |
-| `GET /leaderboard?track_id=&updated_after=` | Clasificación de un circuito; `updated_after` es opcional | `200` con `changed`, `updated_at` y `entries` |
-
-Ejemplo de vuelta:
-
-```json
-{
-  "id": "0b0f7a52-6c1e-4f0e-9a37-3a1f1f0c9d11",
-  "pilot_id": "piloto-01",
-  "track_id": "circuito-costa",
-  "lap_ms": 81500,
-  "recorded_at": "2026-12-21T10:00:00Z"
-}
-```
-
-## Pruebas
-
-```bash
-docker compose run --rm test                   # backend completo, con PostgreSQL
-cd backend && cargo test                       # reglas y HTTP, sin PostgreSQL
-cd mobile && flutter test                      # app
-```
-
-## Decisiones propias
-El enunciado no define estos puntos:
-
-- Los puntos se reparten **por circuito**, según la mejor vuelta de cada piloto. En un empate gana quien marcó el tiempo primero.
-- En un lote, una vuelta inválida se rechaza sola y no bloquea a las demás.
-- Si hubo cambios, `updated_after` devuelve la clasificación **completa**, porque una vuelta nueva puede mover a todos los pilotos.
-- La simulación genera el tiempo: una vuelta de minuto y medio se ve en 6 segundos.
-- Blender se usa para modelar y animar; la app muestra los modelos con un visor 3D.
-
-No hay inicio de sesión y la API solo escucha en el propio PC. La contraseña de `docker-compose.yml` es de desarrollo.
+Para instalarlo, ejecutarlo o ver la API: [Guía técnica](GUIA_TECNICA.md).
