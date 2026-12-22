@@ -47,6 +47,24 @@ Los puntos son los de la Fórmula 1:
 
 Ninguna vuelta se pierde por falta de conexión. Tampoco se repite: cada una lleva un código único, y si llega dos veces el servidor la guarda una sola vez.
 
+### Qué hace el botón "Sincronizar"
+
+El número junto al botón indica cuántas vueltas faltan por enviar. Al pulsarlo:
+
+1. **La app busca** en el celular las vueltas pendientes.
+2. **Las envía** juntas al servidor.
+3. **El servidor revisa cada una:** guarda las válidas y rechaza las que no cumplen las reglas.
+4. **La app marca el resultado:** cada vuelta queda como sincronizada o rechazada.
+5. **La app descarga la clasificación** si hubo cambios, y la guarda en el celular para verla también sin internet.
+
+| Situación | Qué ves en la pantalla |
+|---|---|
+| Se enviaron 2 vueltas | "Vueltas sincronizadas: 2" |
+| No había nada pendiente | "Clasificación al día" |
+| No hay conexión | "Sin conexión con el servidor. Tus vueltas siguen guardadas." |
+
+Si la conexión se corta a la mitad, basta con pulsar el botón otra vez.
+
 ## 4. La arquitectura
 
 El servidor está dividido en **3 capas**, y cada una tiene un solo trabajo:
