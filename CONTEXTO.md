@@ -21,7 +21,7 @@ Fuente principal: `pront.md` (mensaje con el enunciado, 3:39 p. m.). Creado el 2
 | Móvil: Leaderboard lee siempre primero de SQLite local | Hecho y probado en el celular (2026-12-22) |
 | Móvil: botón "Sincronizar" → `POST /sync/batch`, marca `synced`, descarga con `GET /leaderboard?updated_after=...` | Hecho y probado en el celular (2026-12-22) |
 | Entregable: árbol de carpetas (`backend/`, `mobile/`) y `docker-compose.yml` | Hecho |
-| Entregable: código completo y comentado explicando por qué cada regla vive en su capa | Pendiente |
+| Entregable: código completo y comentado explicando por qué cada regla vive en su capa | Hecho y revisado (2026-12-22); resumen en `README.md` |
 
 ## 2. Decisiones
 | Fecha | Decisión | Quién | Canal | Grado |
@@ -61,7 +61,7 @@ Fuente principal: `pront.md` (mensaje con el enunciado, 3:39 p. m.). Creado el 2
 | 7 | ¿El mínimo de 40000 ms es fijo o configurable por circuito? | Usuario | Invariante | Abierta; hipótesis en código |
 | 8 | Flutter y Blender no están instalados en esta PC (Docker 29.8.1 sí). ¿Se aprueba instalarlos? ¿Celular físico o emulador? | Usuario | Fases móvil y 3D | Cerrada: instalación aprobada; celular Android físico por USB |
 | 9 | ¿Hace falta usuario/login, o el piloto elegido en el selector basta como identidad? | Usuario | API | Abierta |
-| 10 | Git: estás en `master`; ¿se trabaja ahí o se crea `main`? ¿Hay repositorio remoto? | Usuario | Commits | Abierta |
+| 10 | Git: estás en `master`; ¿se trabaja ahí o se crea `main`? ¿Hay repositorio remoto? | Usuario | Commits | Cerrada: rama `master`; remoto público `formula-uno` en GitHub. El `push` lo hace el usuario |
 
 ## 4. Fuentes
 - Dicho por el cliente/docente: `pront.md` (texto completo arriba).

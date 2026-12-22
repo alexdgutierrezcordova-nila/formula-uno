@@ -22,6 +22,8 @@ class RaceRepository {
   final List<String> _trackIds;
   Future<SyncReport>? _running;
 
+  /// No repite el mínimo de 40 s: esa regla vive en `business/` del backend,
+  /// que marca como `rejected` la vuelta que no la cumpla.
   Future<Lap> registerLap({
     required String pilotId,
     required String trackId,
